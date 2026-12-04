@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test 1 Prep Units 1-3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: cool paper, indigo accent, green/vermilion for status. One centered column, tabs on top. */
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#17202e;--muted:#5d6b80;--line:#d9dfe8;--accent:#2b4a8b;--accent-ink:#fff;--good:#1f7a4d;--good-bg:#e1f3ea;--warn:#8a5a00;--warn-bg:#fdf0d5;--bad:#b83a26;--bad-bg:#fbe6e1;--font:"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151e;--surface:#182030;--ink:#e8edf6;--muted:#93a0b6;--line:#2a3548;--accent:#8fb0ff;--accent-ink:#0e1624;--good:#6fd5a0;--good-bg:#173a2b;--warn:#f2c46b;--warn-bg:#3b2e10;--bad:#ff9a85;--bad-bg:#40201a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151e;--surface:#182030;--ink:#e8edf6;--muted:#93a0b6;--line:#2a3548;--accent:#8fb0ff;--accent-ink:#0e1624;--good:#6fd5a0;--good-bg:#173a2b;--warn:#f2c46b;--warn-bg:#3b2e10;--bad:#ff9a85;--bad-bg:#40201a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.05rem;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 2px;text-wrap:balance}
+h2{font-size:1.15rem;margin:26px 0 10px;text-wrap:balance}
+h3{font-size:1rem;margin:0 0 6px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.big{font-size:3rem;font-weight:700;line-height:1;color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.btn.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+th{font-size:.75rem;color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.now td{background:var(--warn-bg)}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;min-width:70px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+textarea{min-height:60px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.chk input{margin-top:5px;width:18px;height:18px;flex:none}
+.chk.done span{color:var(--muted);text-decoration:line-through}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ub{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left}
+.ub[aria-pressed="true"]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.ub small{display:block;color:var(--muted)}
+.ub[aria-pressed="true"] small{color:inherit}
+.fc{width:100%;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 16px}
+.fc .jp{font-size:2.4rem;font-weight:700;overflow-wrap:anywhere}
+.fc .en{font-size:1.6rem;font-weight:500}
+.fc .rd{font-size:1.2rem;color:var(--accent)}
+.fc .hint{font-size:.8rem;color:var(--muted)}
+.acts{display:flex;gap:10px;margin-top:12px}
+.acts .btn{flex:1}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px}
+.q .prompt{font-size:1.5rem;font-weight:500;text-align:center;margin:4px 0 14px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;cursor:pointer;text-align:left;min-width:0;overflow-wrap:anywhere}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.4em;margin:12px 0 0;text-align:center;font-weight:700}
+.why{margin:6px 0 0;text-align:center;color:var(--muted);font-size:.9rem;min-height:1.2em}
+.result{text-align:center;padding:16px 0}
+.result .score{font-size:3rem;font-weight:700}
+.missed{margin:10px 0 0;padding:0;list-style:none;text-align:left;font-size:.9rem;color:var(--muted)}
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.pat .pp{font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+.pat .pm{color:var(--muted);margin:0 0 6px}
+.pat .ex{border-left:3px solid var(--accent);padding-left:10px}
+.pat .ex small{display:block;color:var(--muted)}
+details.d{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin-bottom:8px}
+details.d summary{cursor:pointer;font-weight:700;padding:10px 0}
+.x{background:none;border:0;color:var(--bad);cursor:pointer;font-size:1.1rem}
+.note{color:var(--muted);font-size:.85rem}
+.sec[hidden]{display:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Test 1 Prep · Units 1–3</h1>
+  <p class="sub">できる日本語 初級 · はじめまして / 買い物・食事 / スケジュール · your progress saves in this browser.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="sec" id="s-dash"></section>
+  <section class="sec" id="s-words" hidden></section>
+  <section class="sec" id="s-vocab" hidden></section>
+  <section class="sec" id="s-gram" hidden></section>
+</div>
+
+<script>
+const G=[
+{id:"1a",l:1,name:"Name, country, job",items:`私|わたし|I, me
+(お)名前|(お)なまえ|name
+(お)国|(お)くに|country
+日本|にほん|Japan
+アメリカ||America (USA)
+イタリア||Italy
+オーストラリア||Australia
+韓国|かんこく|South Korea
+タイ||Thailand
+中国|ちゅうごく|China
+ロシア||Russia
+高校|こうこう|high school
+大学|だいがく|university
+日本語学校|にほんごがっこう|Japanese language school
+(お)仕事|(お)しごと|work, job
+学生|がくせい|student
+先生|せんせい|teacher (also used to address one)
+教師|きょうし|teacher (as an occupation)
+会社員|かいしゃいん|company employee
+社員|しゃいん|employee of a company
+~さん||Mr./Ms.
+~人|~じん|person from ~ (日本人 = Japanese person)
+どちら||which, where (polite)
+はじめまして||Nice to meet you (first meeting)
+よろしくお願いします|よろしくおねがいします|Pleased to meet you, please treat me well
+こちらこそ||Likewise, the pleasure is mine
+あのう||Um..., excuse me...
+すみません||Excuse me, I'm sorry
+そうですか||I see, is that so?
+はい||Yes
+いいえ||No`},
+{id:"1b",l:1,name:"Birthday",items:`誕生日|たんじょうび|birthday
+ブラジル||Brazil
+~月|~がつ|month (6月 = June)
+~日|~にち / ~か|day of the month
+~歳|~さい|~ years old
+いつ||when
+~から来ました|~からきました|I came from ~`},
+{id:"1c",l:1,name:"Hobbies",items:`趣味|しゅみ|hobby
+スポーツ||sports
+サッカー||soccer
+テニス||tennis
+水泳|すいえい|swimming
+映画|えいが|movie
+音楽|おんがく|music
+読書|どくしょ|reading (books)
+旅行|りょこう|travel
+料理|りょうり|cooking, cuisine
+何|なん / なに|what
+あ(っ)||Oh!`},
+{id:"2a",l:2,name:"Where is it?",items:`ここ / こちら||here (こちら is more polite)
+そこ / そちら||there (near you)
+あそこ / あちら||over there
+インフォメーション||information desk
+ATM||ATM
+エスカレーター||escalator
+エレベーター||elevator
+喫煙所|きつえんじょ|smoking area
+トイレ||toilet, restroom
+レジ||cash register
+喫茶店|きっさてん|coffee shop
+スーパー||supermarket
+100円ショップ|ひゃくえんショップ|100-yen shop
+レストラン||restaurant
+カメラ||camera
+スマートフォン (スマホ)||smartphone
+タブレット||tablet
+パソコン||personal computer
+靴|くつ|shoes
+消しゴム|けしゴム|eraser
+ペン||pen
+トイレットペーパー||toilet paper
+本|ほん|book
+油|あぶら|oil
+ケーキ||cake
+米|こめ|rice (uncooked)
+卵|たまご|egg
+パン||bread
+水|みず|water
+店員|てんいん|shop clerk
+地下|ちか|basement
+~階|~かい|floor (4階 = 4th floor)
+~屋|~や|~ shop (本屋 = bookstore)
+どこ||where
+いらっしゃいませ||Welcome (said by shop staff)
+(どうも)ありがとうございます||Thank you (very much)`},
+{id:"2b",l:2,name:"How much?",items:`これ||this (near me)
+それ||that (near you)
+あれ||that over there
+この||this ~ (before a noun)
+その||that ~ (before a noun)
+あの||that ~ over there (before a noun)
+かばん||bag
+ズボン||pants, trousers
+Tシャツ||T-shirt
+時計|とけい|clock, watch
+~円|~えん|yen
+いくら||how much
+じゃ||then, in that case`},
+{id:"2c",l:2,name:"Restaurant",items:`魚|さかな|fish
+肉|にく|meat
+牛肉|ぎゅうにく|beef
+鶏肉|とりにく|chicken
+豚肉|ぶたにく|pork
+野菜|やさい|vegetables
+イチゴ||strawberry
+リンゴ||apple
+料理|りょうり|dish, cooking
+カレー||curry
+スープ||soup
+とんかつ||pork cutlet
+ハンバーグ||hamburger steak
+ご飯|ごはん|cooked rice, meal
+ライス||rice (as a side order)
+ジュース||juice
+コーヒー||coffee
+紅茶|こうちゃ|black tea
+(お)茶|(お)ちゃ|tea (green tea)
+ビール||beer
+ワイン||wine
+インド||India
+ドイツ||Germany
+フランス||France
+財布|さいふ|wallet
+英語|えいご|English (language)
+~語|~ご|~ language (日本語)
+~つ||counter for things (2つ = ふたつ)
+誰|だれ|who
+注文をお願いします|ちゅうもんをおねがいします|I'd like to order, please
+どうぞ||Please, here you are, go ahead`},
+{id:"3a",l:3,name:"Until what time?",items:`今|いま|now
+午前|ごぜん|AM, morning
+午後|ごご|PM, afternoon
+昼|ひる|noon, daytime
+銀行|ぎんこう|bank
+体育館|たいいくかん|gym
+図書館|としょかん|library
+病院|びょういん|hospital
+郵便局|ゆうびんきょく|post office
+授業|じゅぎょう|class, lesson
+テスト||test
+休み|やすみ|day off, break, holiday
+時間|じかん|time
+~時|~じ|o'clock
+~分|~ふん / ~ぷん|minutes
+~時半|~じはん|half past ~
+~曜日|~ようび|day of the week`},
+{id:"3b",l:3,name:"My schedule",items:`スケジュール||schedule
+アルバイト||part-time job
+スキー||skiing
+パーティー||party
+バーベキュー||barbecue
+花火|はなび|fireworks
+(お)花見|(お)はなみ|cherry-blossom viewing
+ホームステイ||homestay
+(お)祭り|(お)まつり|festival
+海|うみ|sea, ocean
+公園|こうえん|park
+桜|さくら|cherry blossom
+(お)酒|(お)さけ|alcohol, sake
+(お)すし||sushi
+バス||bus
+(お)弁当|(お)べんとう|boxed lunch
+留学生|りゅうがくせい|international student
+1年|いちねん|one year
+春|はる|spring
+夏|なつ|summer
+秋|あき|autumn
+冬|ふゆ|winter
+ゴールデンウィーク||Golden Week
+何|なに|what
+いいですね||That sounds nice!
+えっ||Eh? (surprise)
+へえ||Oh, really? Wow`},
+{id:"3c",l:3,name:"Daily life",items:`朝|あさ|morning
+夜|よる|night
+毎日|まいにち|every day
+毎朝|まいあさ|every morning
+毎晩|まいばん|every night
+朝ご飯|あさごはん|breakfast
+昼ご飯|ひるごはん|lunch
+うち||home, house
+会社|かいしゃ|company
+学校|がっこう|school
+コンビニ||convenience store
+牛乳|ぎゅうにゅう|milk
+果物|くだもの|fruit
+サラダ||salad
+チーズ||cheese
+新聞|しんぶん|newspaper
+テレビ||TV
+メール||email
+何も|なにも|nothing (with a negative verb)
+どこ(へ)も||nowhere (with a negative verb)
+これから||from now, after this`},
+{id:"3v",l:3,name:"Verbs",items:`行きます|いきます|go (行く, group 1)
+帰ります|かえります|return, go home (帰る, group 1)
+飲みます|のみます|drink (飲む, group 1)
+買います|かいます|buy (買う, group 1)
+聞きます|ききます|listen, hear (聞く, group 1)
+働きます|はたらきます|work (働く, group 1)
+読みます|よみます|read (読む, group 1)
+食べます|たべます|eat (食べる, group 2)
+見ます|みます|see, watch (見る, group 2)
+起きます|おきます|wake up, get up (起きる, group 2)
+寝ます|ねます|sleep, go to bed (寝る, group 2)
+します||do (する, group 3)
+勉強します|べんきょうします|study (勉強する, group 3)
+来ます|きます|come (来る, group 3)`}
+];
+const ALL=[];G.forEach(g=>g.items.trim().split("\n").forEach(r=>{const [jp,rd,en]=r.split("|");ALL.push({jp,rd,en,g:g.id,l:g.l,id:g.id+":"+jp})}));
+
+const GRAM=[
+[1,"～はNです","X is N","わたしはマイクです。","I'm Mike."],
+[1,"お名前は？","Asking someone's name politely","お名前は？ —マイクです。","What's your name?"],
+[1,"お国はどちらですか","Asking someone's country politely","お国はどちらですか。—アメリカです。","Where are you from?"],
+[1,"お仕事は？","Asking someone's job","お仕事は？ —エンジニアです。","What do you do?"],
+[1,"Nですか","Yes/no question: add か","学生ですか。","Are you a student?"],
+[1,"はい、Nです / いいえ、Nじゃありません","Answering yes / no (negative of です)","いいえ、学生じゃありません。","No, I'm not a student."],
+[1,"NのN","の connects nouns (my ~, ~ of ~)","わたしの誕生日","my birthday"],
+[1,"～歳です","Saying your age","25歳です。","I'm 25."],
+[1,"いつ / ～はいつですか","Asking when","誕生日はいつですか。","When is your birthday?"],
+[1,"～月～日","Saying dates","5月20日です。","It's May 20th."],
+[1,"何 / ～は何ですか","Asking what","趣味は何ですか。","What are your hobbies?"],
+[1,"NとN","\"and\" between nouns","サッカーとゲームです。","Soccer and games."],
+[1,"Nも","also, too","わたしも学生です。","I'm a student too."],
+[2,"何階ですか / 階数","Which floor; counting floors (いっかい, にかい, さんがい…)","くつは何階ですか。—3階です。","Which floor are shoes on? — 3rd."],
+[2,"どこ / ～はどこですか","Asking where","トイレはどこですか。","Where is the toilet?"],
+[2,"ここ・そこ・あそこ","here / there (near you) / over there","トイレはあそこです。","The toilet is over there."],
+[2,"こちら・そちら・あちら","Polite versions of ここ・そこ・あそこ","エレベーターはこちらです。","The elevator is this way."],
+[2,"～はいくらですか","Asking the price","これはいくらですか。","How much is this?"],
+[2,"これ・それ・あれ","this / that (near you) / that over there","それは何ですか。","What is that?"],
+[2,"このN・そのN・あのN","this / that / that over there + noun","このかばんはいくらですか。","How much is this bag?"],
+[2,"Nをください","\"Please give me N\" (when buying)","これをください。","I'll take this."],
+[2,"何のN","\"What kind of N?\"","何のサンドイッチですか。—たまごです。","What kind of sandwich? — Egg."],
+[2,"[言語]で","\"in (language)\"","これは日本語で何ですか。","What is this in Japanese?"],
+[2,"どこのN","\"N from where\" (origin, maker)","どこのビールですか。—日本のです。","Where is this beer from?"],
+[2,"Nを(～つ)ください","Ordering with the counter ～つ","コーヒーを2つください。","Two coffees, please."],
+[2,"誰のN","whose N","これは誰のかさですか。","Whose umbrella is this?"],
+[3,"今、何時ですか / 時間の言い方","Asking and telling the time (～時～分)","今、何時ですか。—3時半です。","What time is it? — 3:30."],
+[3,"[時間]から[時間]までです","from ~ to ~","図書館は9時から5時までです。","The library is open from 9 to 5."],
+[3,"曜日の言い方","Days of the week (月・火・水・木・金・土・日)","休みは月曜日です。","It's closed on Mondays."],
+[3,"Vます (予定)","ます-form for future plans","来月、日本へ行きます。","I'll go to Japan next month."],
+[3,"～をVます","を marks the object","日本語を勉強します。","I study Japanese."],
+[3,"[場所]へ","へ marks direction (go, come, return)","東京へ行きます。","I'm going to Tokyo."],
+[3,"Vません","Negative of ます","土曜日は勉強しません。","I don't study on Saturdays."],
+[3,"[場所]で","で marks where an action happens","図書館で勉強します。","I study at the library."],
+[3,"Vます (習慣)","ます-form for habits","毎朝コーヒーを飲みます。","I drink coffee every morning."],
+[3,"NやNなど","\"N, N, etc.\" (not a full list)","パンや卵などを食べます。","I eat bread, eggs and so on."],
+[3,"何もVません","\"nothing\" + negative","朝は何も食べません。","I eat nothing in the morning."],
+[3,"[時間]に","に with specific times","7時に起きます。","I get up at 7."],
+[3,"[時間]から[時間]までVます","Doing something from ~ to ~","9時から5時まで働きます。","I work from 9 to 5."],
+[3,"どこへも行きません","\"go nowhere\"","日曜日はどこへも行きません。","I don't go anywhere on Sundays."]
+];
+const GQ=[
+["マイクさんは学生＿＿。 (Is Mike a student?)","ですか","です","じゃありません","ですの","Add か to the end of a sentence to make a yes/no question."],
+["I'm not a teacher.","先生じゃありません。","先生ですません。","先生じゃです。","先生はありません。","The negative of Nです is Nじゃありません."],
+["私＿誕生日 (my birthday)","の","を","で","へ","の links two nouns: 私の誕生日."],
+["私＿学生です。 (I'm a student too.)","も","と","を","に","も means \"also\" and replaces は."],
+["サッカー＿ゲームです。 (Soccer and games.)","と","も","の","で","と joins nouns like \"and.\""],
+["趣味は＿＿ですか。 (What are your hobbies?)","何","どこ","いつ","誰","何 (なん) means \"what.\""],
+["お国は＿＿ですか。 (Where are you from?)","どちら","どこの","何","いくら","お国はどちらですか is the polite way to ask someone's country."],
+["トイレは＿＿ですか。 (Where is the toilet?)","どこ","いつ","何","誰","どこ means \"where.\""],
+["エレベーターは＿＿です。 (It's this way. Polite.)","こちら","ここ","これ","この","こちら is the polite form of ここ."],
+["＿＿かばんはいくらですか。 (this bag)","この","これ","ここ","こちら","この needs a noun right after it. これ stands alone."],
+["これ＿＿ください。 (I'll take this.)","を","は","の","へ","Nをください = please give me N."],
+["コーヒーを＿＿ください。 (Two coffees.)","2つ","2人","2階","2円","～つ is the counter for things when you order."],
+["これは＿＿何ですか。 (What is this in Japanese?)","日本語で","日本語を","日本語の","日本語へ","[language]で = \"in (language).\""],
+["これは＿＿ビールですか。 (Where is this beer from?)","どこの","何の","誰の","いつの","どこのN = \"N from where?\""],
+["これは＿＿かさですか。 (Whose umbrella?)","誰の","どこの","何の","どの","誰のN = \"whose N.\""],
+["くつは＿＿ですか。 (Which floor are shoes on?)","何階","何時","何月","何歳","何階 (なんがい) asks which floor."],
+["今、＿＿ですか。 (What time is it?)","何時","何階","何歳","何も","何時 (なんじ) asks the time."],
+["図書館は9時＿5時＿です。 (from 9 to 5)","から / まで","まで / から","に / へ","で / を","から = from (start), まで = until (end)."],
+["図書館＿勉強します。 (I study at the library.)","で","へ","を","の","で marks where an action happens."],
+["東京＿行きます。 (I'm going to Tokyo.)","へ","で","を","と","へ marks the direction of go / come / return."],
+["日本語＿勉強します。 (I study Japanese.)","を","で","へ","の","を marks the thing you do something to."],
+["7時＿起きます。 (I get up at 7.)","に","で","を","の","に goes after a specific clock time."],
+["朝は＿＿食べません。 (I eat nothing in the morning.)","何も","何か","何を","何の","何も + a negative verb = \"nothing.\""],
+["日曜日はどこ＿＿行きません。 (I don't go anywhere.)","へも","へは","でも","をも","どこへも + negative = \"nowhere.\""],
+["パン＿卵＿を食べます。 (bread, eggs and so on)","や / など","と / も","の / で","は / から","NやNなど lists examples without giving every item."],
+["土曜日は勉強＿＿。 (I don't study on Saturdays.)","しません","しました","じゃありません","しませんか","ます becomes ません for the negative."],
+["How do you read 火曜日?","かようび","すいようび","げつようび","もくようび","火 = か (fire), so 火曜日 = Tuesday."],
+["How do you say 3:30?","さんじはん","さんふんじ","さんじさんじゅっぷん","さんはんじ","～時半 (じはん) means half past."],
+["How do you say May 20th?","ごがつはつか","ごがつにじゅうにち","ごがつにじゅうか","ごがつふつか","The 20th is irregular: はつか."]
+];
+
+
+
+/* ================= storage ================= */
+const store={get(k,d){try{const v=localStorage.getItem("dk3."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dk3."+k,JSON.stringify(v))}catch(e){}}};
+const S={rec:store.get("rec",null),known:store.get("known",[]),gbest:store.get("gbest",0),plan:store.get("plan",{})};
+const save=k=>store.set(k,S[k]);
+const DEFAULT_TEST="2026-12-08";
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function toDate(s){
+  s=String(s||"").trim();let m;
+  if((m=s.match(/(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/)))return new Date(+m[1],+m[2]-1,+m[3]);
+  if((m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)))return new Date(+m[3],+m[1]-1,+m[2]);
+  return null;
+}
+const pill=(c,t)=>`<span class="pill ${c}">${esc(t)}</span>`;
+const isDone=s=>{s=String(s||"").trim();return !!s&&/i can|can-do|✓|◎|done|achiev|got it|yes|できた/i.test(s)&&!/not yet|can't|cannot|^no\b|×/i.test(s)};
+const isGot=s=>{s=String(s||"").trim();return !!s&&!/^(×|x|no|not|-)/i.test(s)};
+
+/* ================= tabs ================= */
+const TABS=[["dash","Test 1"],["words","Words & mistakes"],["vocab","Vocab"],["gram","Grammar"]];
+$("#tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-tab="${t[0]}" aria-selected="false">${t[1]}</button>`).join("");
+function show(name){
+  if(!TABS.some(t=>t[0]===name))name="dash";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
+  document.querySelectorAll(".sec").forEach(s=>s.hidden=s.id!=="s-"+name);
+  if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ================= learning record import ================= */
+function rowsOf(wb,re){
+  const n=wb.SheetNames.find(x=>re.test(x));if(!n)return null;
+  return XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""}).map(r=>r.map(c=>String(c).trim()));
+}
+function findHeader(rows,pred){return rows.findIndex(r=>pred(r.map(c=>c.toLowerCase())))}
+const col=(h,fn)=>h.findIndex(fn);
+function parseRecord(wb){
+  const rec={at:new Date().toISOString(),lessons:[],words:[],tests:[],cando:[],gram:[]};
+  let rows=rowsOf(wb,/lesson/i);
+  if(rows){
+    const hi=findHeader(rows,h=>h.includes("date")&&h.some(c=>c.startsWith("material")));
+    if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());
+      const c={d:col(h,x=>x==="date"),n:col(h,x=>x==="#"),m:col(h,x=>x.startsWith("material")),t:col(h,x=>x.includes("target")),h:col(h,x=>x==="homework"),done:col(h,x=>x.includes("homework done")),note:col(h,x=>x==="note")};
+      rows.slice(hi+1).forEach(r=>{const o={d:r[c.d]||"",n:r[c.n]||"",m:r[c.m]||"",t:r[c.t]||"",h:r[c.h]||"",done:r[c.done]||"",note:r[c.note]||""};if(o.d||o.m||o.t||o.h)rec.lessons.push(o)});
+    }
+  }
+  rows=rowsOf(wb,/word|mistake/i);
+  if(rows){
+    const hi=findHeader(rows,h=>h.some(c=>c.startsWith("word"))&&h.includes("meaning"));
+    if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());
+      const c={d:col(h,x=>x==="date"),w:col(h,x=>x.startsWith("word")),c:col(h,x=>x.startsWith("example")||x.includes("correct")),m:col(h,x=>x==="meaning"),g:col(h,x=>x.startsWith("got it"))};
+      rows.slice(hi+1).forEach(r=>{const o={d:r[c.d]||"",w:r[c.w]||"",c:r[c.c]||"",m:r[c.m]||"",got:r[c.g]||""};if(o.w)rec.words.push(o)});
+    }
+  }
+  rows=rowsOf(wb,/unit test/i);
+  if(rows){
+    const hi=findHeader(rows,h=>h.includes("test")&&h.includes("units"));
+    if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());
+      const c={t:col(h,x=>x==="test"),u:col(h,x=>x==="units"),d:col(h,x=>x==="date"),s:col(h,x=>x==="score"),mx:col(h,x=>x.startsWith("max")),good:col(h,x=>x.startsWith("good")),rev:col(h,x=>x.startsWith("to review")),re:col(h,x=>x.startsWith("retest"))};
+      rows.slice(hi+1).forEach(r=>{if(/^test\s*\d/i.test(r[c.t]||""))rec.tests.push({test:r[c.t],units:r[c.u]||"",date:r[c.d]||"",score:r[c.s]||"",max:r[c.mx]||"",good:r[c.good]||"",review:r[c.rev]||"",retest:r[c.re]||""})});
+    }
+  }
+  rows=rowsOf(wb,/can-?do/i);
+  if(rows){
+    const hi=findHeader(rows,h=>h.includes("unit")&&h.includes("st")&&h.includes("status"));
+    if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());
+      const c={u:col(h,x=>x==="unit"),s:col(h,x=>x==="st"),t:col(h,x=>x==="st title"),e:col(h,x=>x.startsWith("i can")),st:col(h,x=>x==="status"),n:col(h,x=>x==="note")};
+      rows.slice(hi+1).forEach(r=>{if(/^\d+$/.test(r[c.u]||"")&&/^\d+$/.test(r[c.s]||""))rec.cando.push({unit:+r[c.u],st:+r[c.s],title:r[c.t]||"",en:r[c.e]||"",status:r[c.st]||"",note:r[c.n]||""})});
+    }
+  }
+  rows=rowsOf(wb,/grammar/i);
+  if(rows){
+    const hi=findHeader(rows,h=>h.includes("pattern")&&h.includes("unit"));
+    if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());
+      const c={u:col(h,x=>x==="unit"),s:col(h,x=>x==="st"),p:col(h,x=>x==="pattern"),m:col(h,x=>x.startsWith("meaning")),j:col(h,x=>x.includes("japanese")),e:col(h,x=>x.includes("english")),g:col(h,x=>x.startsWith("got it"))};
+      rows.slice(hi+1).forEach(r=>{if(/^\d+$/.test(r[c.u]||"")&&r[c.p])rec.gram.push({unit:+r[c.u],st:r[c.s]||"",p:r[c.p],m:r[c.m]||"",j:r[c.j]||"",e:r[c.e]||"",got:r[c.g]||""})});
+    }
+  }
+  return rec;
+}
+let importMsg="";
+function importFile(file){
+  if(!file)return;
+  if(typeof XLSX==="undefined"){importMsg="The spreadsheet reader didn't load. Check your internet connection and reload the page.";renderDash();return}
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(fr.result),{type:"array"});
+      const rec=parseRecord(wb);
+      const n=rec.lessons.length+rec.words.length+rec.tests.length+rec.cando.length+rec.gram.length;
+      if(!n){importMsg="I opened the file but didn't find the Lesson Log, Words & Mistakes, Unit Tests, Can-do or Grammar tabs. Is this the learning record?";}
+      else{S.rec=rec;save("rec");importMsg="Imported "+file.name+".";}
+    }catch(e){importMsg="Couldn't read that file. Download the sheet as Microsoft Excel (.xlsx) and try again."}
+    renderAll();
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+/* ================= dashboard ================= */
+const PLAN=[
+["Fri Dec 4","Lesson 1 vocab (Vocab tab, Lesson 1 only) and Unit 1 grammar. Say the 3 Unit 1 can-dos out loud."],
+["Sat Dec 5","Lesson 2 vocab and Unit 2 grammar: 何階, どこ, この/これ, ください, 何の, [言語]で, どこの, 誰の."],
+["Sun Dec 6","Lesson 3 vocab and the verb list. Unit 3 grammar: に, へ, で, を, ません, 何も, どこへも, から…まで."],
+["Mon Dec 7","Mock test: vocab quiz both ways, grammar quiz twice, review your mistakes, ask for the 1–3のまとめプリント."],
+["Tue Dec 8","Test 1. Light review only: skim the words you still miss, then sleep."]];
+function testInfo(){
+  const t=S.rec&&S.rec.tests.find(x=>/test\s*1/i.test(x.test));
+  const d=(t&&toDate(t.date))||toDate(DEFAULT_TEST);
+  return {t,d,fromRecord:!!(t&&toDate(t.date))};
+}
+function candoUnits13(){return S.rec?S.rec.cando.filter(c=>c.unit>=1&&c.unit<=3):[]}
+function renderDash(){
+  const ti=testInfo(),days=Math.round((ti.d-today())/864e5);
+  const known=S.known.length,vp=pct(known,ALL.length),gp=pct(S.gbest,10);
+  const cd=candoUnits13(),cn=cd.filter(c=>isDone(c.status)).length,cp=cd.length?pct(cn,cd.length):0;
+  const parts=cd.length?[vp,gp,cp]:[vp,gp];
+  const overall=Math.round(parts.reduce((a,b)=>a+b,0)/parts.length);
+  const txt=days>1?days+" days":days===1?"Tomorrow":days===0?"Today":"Passed";
+  let h=`<div class="grid">
+  <div class="card"><h3>Test 1 (Units 1–3)</h3><div class="big">${txt}</div><p class="note" style="margin:6px 0 0">${ti.d.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}${ti.fromRecord?" · from your learning record":""}</p></div>
+  <div class="card"><h3>Readiness: ${overall}%</h3>
+    <div class="row"><span>Vocab marked "got it"</span><span>${known} / ${ALL.length}</span></div>${bar(vp)}
+    <div class="row"><span>Best grammar quiz</span><span>${S.gbest} / 10</span></div>${bar(gp)}
+    <div class="row"><span>Can-dos in your record</span><span>${cd.length?cn+" / "+cd.length:"import record"}</span></div>${bar(cp)}</div>
+  </div>`;
+
+  /* record panel */
+  h+=`<h2>Your learning record</h2><div class="card" id="drop">`;
+  if(S.rec){
+    const L=S.rec.lessons,last=L[L.length-1];
+    h+=`<p style="margin:0 0 8px">${pill("good","Loaded")} <span class="note">${new Date(S.rec.at).toLocaleString("en",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${L.length} lesson${L.length===1?"":"s"} · ${S.rec.words.length} words & mistakes</span></p>`;
+  }else{
+    h+=`<p style="margin:0 0 8px">${pill("warn","Not loaded yet")} <span class="note">Load your record so this page can use your latest lesson, mistakes, test and can-do notes.</span></p>`;
+  }
+  h+=`<div class="frow"><label class="btn primary" for="recfile" style="display:inline-block">${S.rec?"Update from the sheet":"Load the sheet"}</label><input id="recfile" type="file" accept=".xlsx,.xls,.csv" style="display:none"><span class="note">or drop the file here</span></div>
+  <details class="d" style="margin:8px 0 0"><summary>How to update after each lesson</summary>
+  <p class="note">1. Open the learning record sheet. 2. File, then Download, then Microsoft Excel (.xlsx). 3. Load that file here. Takes about 10 seconds. Everything below refreshes, and the page can't change the sheet, so your sensei's notes stay as she wrote them.</p></details>
+  ${importMsg?`<p class="note" style="margin:8px 0 0">${esc(importMsg)}</p>`:""}</div>`;
+
+  if(S.rec){
+    const L=S.rec.lessons,last=L[L.length-1];
+    if(last){
+      h+=`<h2>Last lesson</h2><div class="card"><div class="row"><b>${esc(last.d)}${last.n?" · lesson "+esc(last.n):""}</b><span>${last.done?pill(isDone(last.done)?"good":"warn","Homework "+last.done):""}</span></div>
+      <p style="margin:6px 0 0"><b>Material:</b> ${esc(last.m)||"—"}</p>
+      <p style="margin:4px 0 0"><b>Target:</b> ${esc(last.t)||"—"}</p>
+      <p style="margin:4px 0 0"><b>Homework:</b> ${esc(last.h)||"—"}</p>
+      ${last.note?`<p style="margin:4px 0 0"><b>Note:</b> ${esc(last.note)}</p>`:""}</div>`;
+    }
+    const w=S.rec.words;
+    if(w.length){
+      const open=w.filter(x=>!isGot(x.got));
+      h+=`<h2>Words & mistakes</h2><div class="card"><p style="margin:0 0 10px"><b>${open.length}</b> of ${w.length} not marked "got it" yet.</p><div class="frow" style="margin:0"><button class="btn primary" data-act="mistakes">Practice as flashcards</button><button class="btn" data-act="words">Open the list</button></div></div>`;
+    }
+    const t=ti.t;
+    if(t&&(t.score||t.review||t.good||t.retest)){
+      h+=`<h2>Test 1 result</h2><div class="card"><p style="margin:0">${t.score?`Score <b>${esc(t.score)}${t.max?" / "+esc(t.max):""}</b>`:""}${t.retest?` · retest ${esc(t.retest)}`:""}</p>${t.good?`<p style="margin:4px 0 0"><b>Good:</b> ${esc(t.good)}</p>`:""}${t.review?`<p style="margin:4px 0 0"><b>To review:</b> ${esc(t.review)}</p>`:""}</div>`;
+    }
+    if(cd.length){
+      h+=`<h2>Can-dos for Units 1–3</h2>`+cd.map(c=>`<div class="chk" style="cursor:default;justify-content:space-between"><span><b>${c.unit}-${c.st}</b> ${esc(c.en||c.title)}</span>${c.status?pill(isDone(c.status)?"good":"warn",c.status):pill("","not marked")}</div>`).join("");
+    }
+  }
+
+  h+=`<h2>Study plan to Test 1</h2>`+PLAN.map((p,i)=>`<label class="chk${S.plan[i]?" done":""}"><input type="checkbox" data-plan="${i}"${S.plan[i]?" checked":""}><span><b>${p[0]}</b> ${esc(p[1])}</span></label>`).join("");
+  $("#s-dash").innerHTML=h;
+  const inp=$("#recfile");if(inp)inp.onchange=()=>importFile(inp.files[0]);
+}
+const dz=document.body;
+["dragover","drop"].forEach(ev=>document.addEventListener(ev,e=>{if(ev==="dragover"){e.preventDefault();return}e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){show("dash");importFile(f)}}));
+
+/* ================= words & mistakes ================= */
+let wOpenOnly=false;
+function renderWords(){
+  let h="";
+  if(!S.rec){
+    h=`<div class="card"><p style="margin:0 0 10px">${pill("warn","Not loaded yet")} <span class="note">Load your learning record on the Test 1 tab to see the Words & Mistakes tab from your sheet.</span></p><button class="btn primary" data-act="dash">Go to Test 1</button></div>`;
+    $("#s-words").innerHTML=h;return;
+  }
+  const w=S.rec.words,open=w.filter(x=>!isGot(x.got)).length;
+  const rows=w.filter(x=>!wOpenOnly||!isGot(x.got));
+  h=`<p class="sub">From the Words & Mistakes tab of your learning record, loaded ${new Date(S.rec.at).toLocaleString("en",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Your sensei reviews these at the start of the next lesson. ${open} of ${w.length} not marked "got it".</p>
+  <div class="frow"><button class="chip" id="wopen" aria-pressed="${wOpenOnly}">Only ones not marked "got it"</button><button class="btn primary" data-act="mistakes" style="margin-left:auto">Practice as flashcards</button></div>`;
+  if(!w.length)h+=`<div class="card"><p class="note" style="margin:0">That tab is empty in the file you loaded.</p></div>`;
+  else if(!rows.length)h+=`<div class="card"><p class="note" style="margin:0">Everything is marked "got it".</p></div>`;
+  else h+=`<div class="tw"><table><thead><tr><th>Date</th><th>Word / phrase</th><th>Example / correct form</th><th>Meaning</th><th>Got it?</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.d)}</td><td><b>${esc(x.w)}</b></td><td>${esc(x.c)}</td><td>${esc(x.m)}</td><td>${isGot(x.got)?pill("good",x.got):pill("warn","not yet")}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#s-words").innerHTML=h;
+}
+
+/* ================= vocab ================= */
+let deckType="book",lessons=new Set([1,2,3]),dirJP=true,unknownOnly=true,vmode="cards";
+let deck=[],flipped=false,total=0,sessionKnown=0;
+let vq=[],vi=0,vs=0,vans=false,vmiss=[];
+function mistakeCards(){return S.rec?S.rec.words.filter(w=>!isGot(w.got)).map((w,i)=>({jp:w.w,rd:"",en:(w.c?w.c:"")+(w.m?(w.c?" · ":"")+w.m:"")||"(no meaning written yet)",id:"m"+i,l:0})):[]}
+function pool(){
+  if(deckType==="mist")return mistakeCards();
+  return ALL.filter(w=>lessons.has(w.l)&&(!unknownOnly||!S.known.includes(w.id)));
+}
+function resetDeck(){deck=shuf(pool());total=deck.length;sessionKnown=0;flipped=false}
+function filters(){
+  const mc=mistakeCards().length;
+  let h=`<div class="card" style="margin-bottom:12px"><div class="frow"><span class="note" style="min-width:64px">Deck</span><button class="chip" data-deck="book" aria-pressed="${deckType==="book"}">Book words (${ALL.length})</button><button class="chip" data-deck="mist" aria-pressed="${deckType==="mist"}">My mistakes (${mc})</button></div>`;
+  if(deckType==="book"){
+    h+=`<div class="frow"><span class="note" style="min-width:64px">Lesson</span>${[1,2,3].map(n=>`<button class="chip" data-lesson="${n}" aria-pressed="${lessons.has(n)}">Lesson ${n}</button>`).join("")}</div>`;
+  }
+  h+=`<div class="frow"><span class="note" style="min-width:64px">Show first</span><button class="chip" data-dir="jp" aria-pressed="${dirJP}">Japanese</button><button class="chip" data-dir="en" aria-pressed="${!dirJP}">English</button>${deckType==="book"?`<button class="chip" id="unk" aria-pressed="${unknownOnly}">Only words I haven't marked</button>`:""}</div>
+  <p class="note" style="margin:0">${deckType==="mist"&&!S.rec?"Load your learning record on the Test 1 tab to fill this deck. ":""}${S.known.length} of ${ALL.length} book words marked "got it".</p></div>`;
+  return h;
+}
+function renderVocab(){
+  let h=`<div class="frow"><button class="chip" data-vmode="cards" aria-pressed="${vmode==="cards"}">Flashcards</button><button class="chip" data-vmode="quiz" aria-pressed="${vmode==="quiz"}">Quiz</button></div>`+filters();
+  const stage=`<div id="vstage"></div>`;
+  $("#s-vocab").innerHTML=h+stage;
+  vmode==="cards"?drawCards():drawQuiz();
+}
+function drawCards(){
+  if(!deck.length&&!total)resetDeck();
+  let h=`<div class="row" style="margin-bottom:6px"><span>${deck.length} left · ${sessionKnown} marked this round</span><button class="chip" id="shuffle">Shuffle / restart</button></div>${bar(total?pct(sessionKnown,total):0)}`;
+  if(!total)h+=`<div class="fc"><div class="hint">No cards to show. ${deckType==="mist"?"Nothing to practice from your record yet.":"Pick a lesson, or turn off \"Only words I haven't marked\"."}</div></div>`;
+  else if(!deck.length)h+=`<div class="fc"><div class="jp">Deck done</div><div class="hint">Press Shuffle / restart to go again.</div></div>`;
+  else{
+    const w=deck[0],jp=`<div class="jp">${esc(w.jp)}</div>`,rd=w.rd?`<div class="rd">${esc(w.rd)}</div>`:"",en=`<div class="en">${esc(w.en)}</div>`;
+    const face=dirJP?(flipped?en+rd:jp):(flipped?jp+rd:en);
+    h+=`<button class="fc" id="card">${face}<div class="hint">${flipped?"Tap to flip back":"Tap to reveal"}</div></button><div class="acts"><button class="btn bad" id="again">Again</button><button class="btn good" id="know">Got it</button></div>`;
+  }
+  $("#vstage").innerHTML=h;
+}
+function vStart(){const p=ALL.filter(w=>lessons.has(w.l));vq=shuf(p).slice(0,10);vi=0;vs=0;vmiss=[];vans=false}
+function ansText(w){return dirJP?w.en:w.jp+(w.rd?" ("+w.rd+")":"")}
+function drawQuiz(){
+  if(deckType==="mist"){$("#vstage").innerHTML='<p class="note">The quiz uses book words. Switch the deck to Book words, or use Flashcards for your mistakes.</p>';return}
+  if(!vq.length)vStart();
+  $("#vstage").innerHTML=`<div class="row" style="margin-bottom:6px"><span>${vi<vq.length?`Question ${vi+1} of ${vq.length} · ${vs} correct`:"Finished"}</span><button class="chip" id="vnew">New quiz</button></div>${bar(vq.length?pct(vi,vq.length):0)}<div class="q" id="vbox"></div><div class="acts"><button class="btn primary" id="vnext" disabled>Next</button></div>`;
+  const box=$("#vbox");
+  if(vq.length<2){box.innerHTML='<p class="note" style="text-align:center">Pick at least one lesson.</p>';return}
+  if(vi>=vq.length){box.innerHTML=`<div class="result"><div class="score">${vs} / ${vq.length}</div><div>${vs===vq.length?"Perfect round.":"Review the misses, then try a new quiz."}</div>${vmiss.length?`<ul class="missed">${vmiss.map(w=>`<li>${esc(w.jp)}${w.rd?" ("+esc(w.rd)+")":""} = ${esc(w.en)}</li>`).join("")}</ul>`:""}</div>`;return}
+  const w=vq[vi];vans=false;
+  const others=shuf(ALL.filter(x=>x!==w&&ansText(x)!==ansText(w))).slice(0,3),opts=shuf([w,...others]);
+  box.innerHTML=`<div class="prompt">${esc(dirJP?w.jp:w.en)}</div><div class="note" style="text-align:center;min-height:1.4em;margin-bottom:10px">${dirJP&&w.rd?esc(w.rd):""}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(dirJP?o.en:o.jp)}${!dirJP&&o.rd?`<br><span class="note">${esc(o.rd)}</span>`:""}</button>`).join("")}</div><p class="fb" id="vfb"></p>`;
+  box.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{
+    if(vans)return;vans=true;const ok=opts[i]===w;
+    if(ok){vs++;if(!S.known.includes(w.id)){S.known.push(w.id);save("known")}}else vmiss.push(w);
+    b.classList.add(ok?"right":"wrong");
+    if(!ok)box.querySelectorAll(".opt").forEach((bb,j)=>{if(opts[j]===w)bb.classList.add("right")});
+    $("#vfb").textContent=ok?"Correct":"Not quite. "+(dirJP?w.en:w.jp);$("#vfb").style.color=ok?"var(--good)":"var(--bad)";
+    $("#vnext").disabled=false;
+  });
+}
+
+/* ================= grammar ================= */
+let gmode="quiz",notYetOnly=false,gq=[],gi=0,gs=0,gans=false,gmiss=[];
+function gStart(){gq=shuf(GQ).slice(0,10);gi=0;gs=0;gmiss=[];gans=false}
+function renderGram(){
+  $("#s-gram").innerHTML=`<div class="frow"><button class="chip" data-gmode="quiz" aria-pressed="${gmode==="quiz"}">Grammar quiz</button><button class="chip" data-gmode="list" aria-pressed="${gmode==="list"}">Unit 1–3 grammar list</button></div><div id="gstage"></div>`;
+  gmode==="quiz"?drawGquiz():drawGlist();
+}
+function drawGquiz(){
+  if(!gq.length)gStart();
+  $("#gstage").innerHTML=`<p class="sub">10 random Units 1–3 questions. Best score so far: ${S.gbest} / 10.</p><div class="row" style="margin-bottom:6px"><span>${gi<gq.length?`Question ${gi+1} of ${gq.length} · ${gs} correct`:"Finished"}</span><button class="chip" id="gnew">New quiz</button></div>${bar(pct(gi,gq.length))}<div class="q" id="gbox"></div><div class="acts"><button class="btn primary" id="gnext" disabled>Next</button></div>`;
+  const box=$("#gbox");
+  if(gi>=gq.length){
+    if(gs>S.gbest){S.gbest=gs;save("gbest")}
+    box.innerHTML=`<div class="result"><div class="score">${gs} / ${gq.length}</div><div>${gs===gq.length?"Perfect round.":"Review the misses, then try a new quiz."}</div>${gmiss.length?`<ul class="missed">${gmiss.map(m=>`<li>${esc(m[0])} → ${esc(m[1])}</li>`).join("")}</ul>`:""}</div>`;
+    $("#gnext").disabled=true;return}
+  const g=gq[gi];gans=false;const opts=shuf([g[1],g[2],g[3],g[4]]);
+  $("#gnext").textContent=gi===gq.length-1?"See score":"Next";
+  box.innerHTML=`<div class="prompt">${esc(g[0])}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div><p class="fb" id="gfb"></p><p class="why" id="gwhy"></p>`;
+  box.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{
+    if(gans)return;gans=true;const ok=opts[i]===g[1];
+    if(ok)gs++;else gmiss.push([g[0],g[1]]);
+    b.classList.add(ok?"right":"wrong");
+    if(!ok)box.querySelectorAll(".opt").forEach((bb,j)=>{if(opts[j]===g[1])bb.classList.add("right")});
+    $("#gfb").textContent=ok?"Correct":"Not quite. Answer: "+g[1];$("#gfb").style.color=ok?"var(--good)":"var(--bad)";
+    $("#gwhy").textContent=g[5];$("#gnext").disabled=false;
+  });
+}
+function drawGlist(){
+  const fromRec=S.rec&&S.rec.gram.filter(g=>g.unit>=1&&g.unit<=3);
+  const useRec=fromRec&&fromRec.length;
+  const items=useRec?fromRec.map(g=>({u:g.unit,p:g.p,m:g.m,j:g.j,e:g.e,got:isGot(g.got),has:true})):GRAM.map(g=>({u:g[0],p:g[1],m:g[2],j:g[3],e:g[4],got:null,has:false}));
+  const open=items.filter(i=>i.got===false).length;
+  let h=`<p class="sub">${useRec?`From your learning record. ${open} of ${items.length} not marked "got it".`:"Built-in Units 1–3 list. Load your learning record on the Test 1 tab to see which ones your sensei has marked."}</p>`;
+  if(useRec)h+=`<div class="frow"><button class="chip" id="notyet" aria-pressed="${notYetOnly}">Only ones not marked "got it"</button></div>`;
+  [1,2,3].forEach(u=>{
+    const rows=items.filter(i=>i.u===u&&(!notYetOnly||i.got===false));
+    if(!rows.length)return;
+    h+=`<details class="d" open><summary>Unit ${u} · ${esc(UNITS_T[u])}</summary>`+rows.map(p=>`<div class="pat"><div class="pp">${esc(p.p)} ${p.got===true?pill("good","got it"):p.got===false?pill("warn","not yet"):""}</div><div class="pm">${esc(p.m)}</div><div class="ex">${esc(p.j)}<small>${esc(p.e)}</small></div></div>`).join("")+`</details>`;
+  });
+  $("#gstage").innerHTML=h;
+}
+const UNITS_T={1:"はじめまして",2:"買い物・食事",3:"スケジュール"};
+
+/* ================= events ================= */
+function renderAll(){renderDash();renderWords();renderVocab();renderGram()}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const d=t.dataset;
+  if(d.act==="words"){show("words");return}
+  if(d.act==="dash"){show("dash");return}
+  if(t.id==="wopen"){wOpenOnly=!wOpenOnly;renderWords();return}
+  if(d.act==="mistakes"){deckType="mist";vmode="cards";resetDeck();renderVocab();show("vocab");return}
+  if(d.deck){deckType=d.deck;resetDeck();renderVocab();return}
+  if(d.lesson){const n=+d.lesson;lessons.has(n)?lessons.delete(n):lessons.add(n);resetDeck();vq=[];renderVocab();return}
+  if(d.dir){dirJP=d.dir==="jp";resetDeck();vq=[];renderVocab();return}
+  if(d.vmode){vmode=d.vmode;renderVocab();return}
+  if(d.gmode){gmode=d.gmode;renderGram();return}
+  if(t.id==="unk"){unknownOnly=!unknownOnly;resetDeck();renderVocab();return}
+  if(t.id==="shuffle"){resetDeck();drawCards();return}
+  if(t.id==="card"){flipped=!flipped;drawCards();return}
+  if(t.id==="know"){const w=deck.shift();if(w&&deckType==="book"&&!S.known.includes(w.id)){S.known.push(w.id);save("known")}sessionKnown++;flipped=false;drawCards();renderDash();return}
+  if(t.id==="again"){deck.push(deck.shift());flipped=false;drawCards();return}
+  if(t.id==="vnext"){vi++;drawQuiz();renderDash();return}
+  if(t.id==="vnew"){vStart();drawQuiz();return}
+  if(t.id==="gnext"){gi++;drawGquiz();renderDash();return}
+  if(t.id==="gnew"){gStart();drawGquiz();return}
+  if(t.id==="notyet"){notYetOnly=!notYetOnly;drawGlist();return}
+});
+document.addEventListener("change",e=>{
+  const d=e.target.dataset;
+  if(d&&d.plan!==undefined){S.plan[d.plan]=e.target.checked;save("plan");renderDash()}
+});
+
+/* ================= start ================= */
+renderAll();
+show(location.hash.slice(1)||"dash");
+</script>
+</body>
+</html>
